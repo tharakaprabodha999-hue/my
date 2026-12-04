@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><body>
+<h2>TEST</h2>
+<button onclick="testSave()">TEST SAVE</button>
+<p id="out">Click...</p>
+<script>
+async function testSave(){
+ document.getElementById("out").innerText="Saving...";
+ let data={test:"hello",products:[{id:"1",name:"TEST PRODUCT"}]};
+ let r=await fetch("https://oliver-modz-default-rtdb.firebaseio.com/om_data.json",{method:"PUT",body:JSON.stringify(data)});
+ document.getElementById("out").innerText="Result: "+r.status+" - "+(r.ok?"OK ✅":"FAIL ❌");
+}
+</script></body></html>
